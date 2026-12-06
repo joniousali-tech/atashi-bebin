@@ -1,0 +1,80 @@
+<!doctype html>
+<html lang="fa" dir="rtl">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#101820">
+  <meta name="description" content="پایش کیفیت هوا در شهرها و شهرستان‌های ایران؛ تفکیک داده مدل و اندازه‌گیری ایستگاهی">
+  <title>آتشی ببین | پایش کیفیت هوای ایران</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Vazirmatn:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="/styles.css">
+</head>
+<body>
+  <div class="ambient ambient-one"></div><div class="ambient ambient-two"></div>
+  <header class="topbar">
+    <a class="brand" href="#"><span class="brand-mark">آ</span><span><b>آتشی ببین</b><small>پایش کیفیت هوای ایران</small></span></a>
+    <div class="top-status"><span class="pulse"></span><span id="connectionText">در حال اتصال به منابع داده</span></div>
+  </header>
+
+  <main class="shell">
+    <section class="hero">
+      <div class="hero-copy">
+        <span class="eyebrow">AIR QUALITY MONITOR · IRAN</span>
+        <h1>هوایی که <em>نفس می‌کشیم</em></h1>
+        <p>نمایی شفاف از کیفیت هوا در شهرها و شهرستان‌های ایران؛ با جداسازی داده‌های مدل‌سازی‌شده از اندازه‌گیری‌های واقعی ایستگاه‌ها؛ بدون نیاز به کلید API برای داده‌های مدل.</p>
+        <div class="hero-meta"><span>⟳ بروزرسانی خودکار هر ۶۰ ثانیه</span><span>◉ بدون نقشه جغرافیایی</span></div>
+      </div>
+      <div class="hero-art" aria-hidden="true"><div class="orbit orbit-a"></div><div class="orbit orbit-b"></div><div class="sun-core"></div><div class="art-label">AIR<br>WATCH</div></div>
+    </section>
+
+    <section class="toolbar panel">
+      <div class="search-wrap"><span>⌕</span><input id="searchInput" type="search" placeholder="جست‌وجوی شهر، شهرستان یا استان..." autocomplete="off"></div>
+      <select id="provinceFilter" aria-label="انتخاب استان"><option value="">همه استان‌ها</option></select>
+      <select id="placeType" aria-label="نوع مکان"><option value="all">شهر و شهرستان</option><option value="city">فقط شهرها</option><option value="county">فقط شهرستان‌ها</option></select>
+      <button id="refreshBtn" class="refresh-btn"><span>↻</span> بروزرسانی</button>
+    </section>
+
+    <section class="content-grid">
+      <aside class="panel places-panel">
+        <div class="section-head"><div><span class="eyebrow">LOCATION DIRECTORY</span><h2>انتخاب موقعیت</h2></div><span class="count-pill" id="placeCount">—</span></div>
+        <div id="placesList" class="places-list"><div class="loading">در حال دریافت فهرست مکان‌ها...</div></div>
+        <div class="list-foot">فهرست تقسیمات کشوری؛ وجود نام در فهرست به معنی وجود ایستگاه سنجش در آن مکان نیست.</div>
+      </aside>
+
+      <section class="details-column">
+        <div class="selected-heading">
+          <div><span class="eyebrow">SELECTED LOCATION</span><h2 id="selectedName">تهران</h2><p id="selectedProvince">استان تهران · در حال دریافت اطلاعات</p></div>
+          <div class="updated"><span class="pulse"></span><span id="updatedAt">در انتظار داده</span></div>
+        </div>
+
+        <section class="panel model-panel">
+          <div class="panel-title"><div><span class="source-tag model-tag">مدل‌سازی / تخمینی</span><h3>برآورد کیفیت هوا</h3></div><span class="source-icon">◌</span></div>
+          <p class="panel-desc">داده‌های مدل جوی Open‑Meteo؛ این اعداد اندازه‌گیری مستقیم ایستگاه نیستند.</p>
+          <div class="aqi-row"><div><span class="muted">شاخص کیفیت هوای آمریکا (US AQI)</span><div class="aqi-value" id="modelAqi">—</div><span id="modelCategory" class="category">منتظر داده</span></div><div class="aqi-gauge"><div class="gauge-track"><div id="gaugeFill" class="gauge-fill"></div></div><small>مقیاس ۰ تا ۳۰۰+</small></div></div>
+          <div class="metrics">
+            <div class="metric"><span>PM2.5</span><b id="modelPm25">—</b><small>µg/m³</small></div>
+            <div class="metric"><span>PM10</span><b id="modelPm10">—</b><small>µg/m³</small></div>
+            <div class="metric"><span>ازن (O₃)</span><b id="modelO3">—</b><small>µg/m³</small></div>
+            <div class="metric"><span>دی‌اکسید نیتروژن (NO₂)</span><b id="modelNo2">—</b><small>µg/m³</small></div>
+          </div>
+          <div class="source-foot">منبع: Open‑Meteo Air Quality API · مدل CAMS · تفکیک مکانی حدود ۱۱ کیلومتر</div>
+        </section>
+
+        <section class="panel actual-panel">
+          <div class="panel-title"><div><span class="source-tag actual-tag">اندازه‌گیری واقعی</span><h3>داده ایستگاه‌های سنجش</h3></div><span class="source-icon">◎</span></div>
+          <p class="panel-desc">فقط خوانش‌های ثبت‌شده توسط حسگرهای معرفی‌شده در OpenAQ در این بخش نشان داده می‌شوند.</p>
+          <div id="actualStatus" class="actual-status">در حال بررسی ایستگاه‌های نزدیک...</div>
+          <div id="actualList" class="actual-list"></div>
+          <div class="source-foot">منبع اندازه‌گیری واقعی در این نسخه فعال نیست؛ هیچ داده تخمینی در این بخش نمایش داده نمی‌شود.</div>
+        </section>
+
+        <div class="notice"><b>نکته مهم درباره دقت:</b> بروزرسانی صفحه هر ۶۰ ثانیه انجام می‌شود، اما این به معنی تولید اندازه‌گیری جدید در هر دقیقه نیست. زمان واقعی هر رکورد، زمان گزارش‌شده توسط منبع است. اگر ایستگاهی داده نداشته باشد، بخش اندازه‌گیری واقعی خالی می‌ماند و با تخمین پر نمی‌شود.</div>
+      </section>
+    </section>
+    <footer><span>آتشی ببین · نسخه ۱.۰</span><span>این سامانه جایگزین سامانه رسمی پایش سازمان حفاظت محیط‌زیست نیست.</span></footer>
+  </main>
+  <script src="/app.js"></script>
+</body>
+</html>

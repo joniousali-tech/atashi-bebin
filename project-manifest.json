@@ -1,0 +1,23 @@
+{
+  "project": "Atashi Bebin",
+  "version": "1.1.0",
+  "created": "2026-12-06",
+  "files": [
+    ".env.example",
+    ".gitignore",
+    "DATA_SOURCES.md",
+    "README.md",
+    "package.json",
+    "public/app.js",
+    "public/index.html",
+    "public/styles.css",
+    "render.yaml",
+    "server.js"
+  ],
+  "notes": [
+    "OpenAQ removed completely from active data flow.",
+    "Open-Meteo works without an API key and provides model estimates only.",
+    "Actual station measurements panel is explicitly inactive rather than fabricated.",
+    "60-second refresh retained; no geographic map."
+  ]
+}
